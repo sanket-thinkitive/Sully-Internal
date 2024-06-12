@@ -447,8 +447,10 @@ test('038: Validate the UI elements on Feedback page', async ({ page }) => {
     test.slow();
     const loginPge = new loginPage(page);
     await loginPge.loginWithValidEmailCreds();
+    
 
     const homePge = new homePage(page);
+    await homePge.navigateToSettings();
     await homePge.feedbackpageUiValidation();
 
 });
