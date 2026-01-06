@@ -21,6 +21,7 @@ export class loginPage {
 
         this.page = page;
         this.emailInput = page.locator('input[name="email"]');
+    
         this.passwordInput = page.locator('input[name="password"]');
         this.submitBtn = page.getByRole('button', { name: 'Submit' });
 
@@ -61,15 +62,14 @@ export class loginPage {
         await this.page.goto(locators.baseUrl);
         await this.emailInput.fill(locators.incorrectEmail);
         await this.passwordInput.fill(locators.incorrectPwd);
-        await this.submitBtn.click();
-
+        await this.page.locator("//button[text()='Log In']").click();
     }
     async checkPageTitle(){
         await this.page.goto(locators.baseUrl);
         await this.page.waitForLoadState('networkidle');
 
         // await expect(this.page.locator('#root')).toContainText('Welcome back!');
-        await expect(this.page.getByText('Welcome!')).toBeVisible();
+        await expect(this.page.getByText('Welcome to ')).toBeVisible();
         // await this.page.waitForTimeout(10000);
         await expect(this.page).toHaveTitle("Sully.ai - AI Medical Assistant");
     }
@@ -81,10 +81,22 @@ export class loginPage {
         await this.emailInput.fill(locators.userEmail);
         await this.passwordInput.fill(locators.userPwd);
         await this.page.waitForLoadState('networkidle');
-        await this.submitBtn.click();
+        await this.page.locator("//button[text()='Log In']").click();
         await this.page.waitForLoadState();
 
-        await expect(this.page.getByRole('link', { name: 'Visits', })).toBeVisible({timeout: 30000});
+        await expect(this.page.getByRole('button', { name: 'Send Feedback Send Feedback' })).toBeVisible();
+        await this.page.getByRole('button', { name: 'Send Feedback Send Feedback' }).click();
+        await this.page.locator('input[name="subject"]').click();
+
+        await this.page.locator('input[name="subject"]').fill('patient automation feedback');
+        await this.page.locator('input[name="subject"]').press('Tab');
+      //  await this.page.locator('input[name="phone"]').fill('9899780176'); // Commented out this line as phone number field is not present
+        await this.page.locator('textarea[name="message"]').click();
+        await this.page.locator('textarea[name="message"]').fill('Test Message');
+        await this.page.getByRole('button', { name: 'Submit' }).click();
+        await expect(this.page.locator("//div[@class='popup-body modal-body']")).toContainText("Your feedback has been shared with the team, you'll recieve a confirmation email shortly."); //changed locator and confirmation message
+        await this.page.getByRole('button', { name: 'OK' }).click();
+        // await expect(this.page.getByRole('link', { name: 'Visits', })).toBeVisible({timeout: 30000});
 
         // await this.page.context().storageState({path: "./loginAuth.json"});
         
@@ -94,12 +106,20 @@ export class loginPage {
         
         await this.page.goto(locators.baseUrl);
         await this.removeThePrivacyPopup();
+       
         await this.emailInput.fill(locators.userEmail);
         await this.passwordInput.fill(locators.userPwd);
         await this.page.waitForLoadState('networkidle');
-        await this.submitBtn.click();
-        await this.page.waitForLoadState();
-        
+        await this.page.locator("//button[text()='Log In']").click();
+        await this.page.waitForTimeout(5000);
+        // await this.emailInput.fill(locators.userEmail);
+        // await this.passwordInput.fill(locators.userPwd);
+        // await this.page.locator("#tos-checkbox").click();
+        // await this.page.locator("#provider-checkbox").click();
+        // await this.page.waitForLoadState();
+        // await this.page.locator("//button[text()='Sign Up']").click();
+        // await this.page.locator("//a[text()='Log In']").click();
+        //    await this.page.locator("//button[text()='Log In']").click();
     }
 
     async loginwithGmail() {

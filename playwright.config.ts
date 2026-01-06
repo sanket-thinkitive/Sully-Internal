@@ -20,12 +20,8 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : 1,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
+  reporter: [['html', { outputFolder: 'my-report' }]],
   // reporter: process.env.CI ? 'list' : 'html',
-  reporter: [['html', {
-    open: 'never',
-    host: '0.0.0.0',
-    port: 9223,
-  }]],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('/')`. */
@@ -43,27 +39,28 @@ export default defineConfig({
       permissions: ["microphone","camera"] },
     },
 
-    {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'],
-      launchOptions: {
-        firefoxUserPrefs: {
-          // use fake audio and video media
-          "media.navigator.streams.fake": true,
-          "permissions.default.microphone": 1,
-          "permissions.default.camera": 1,
-        },
-      },
+    // {
+    //   name: 'firefox',
+    //   use: { ...devices['Desktop Firefox'],
+    //   launchOptions: {
+    //     firefoxUserPrefs: {
+    //       // use fake audio and video media
+    //       "media.navigator.streams.fake": true,
+    //       "permissions.default.microphone": 1,
+    //       "permissions.default.camera": 1,
+    //     },
+    //   },
     
-    },
-    },
+    // },
+    // },
 
-    {
-      name: 'webkit',
-      use: { ...devices['Desktop Safari'] ,
-      permissions: ['microphone']},
-    },
+    // {
+    //   name: 'webkit',
+    //   use: { ...devices['Desktop Safari'] ,
+    //   permissions: ['microphone']},
+    // },
 
+    
     /* Test against mobile viewports. */
     // {
     //   name: 'Mobile Chrome',

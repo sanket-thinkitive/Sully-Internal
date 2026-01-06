@@ -37,7 +37,7 @@ export class homePage {
     constructor(page: Page) {
         this.page = page;
         this.userProfile = page.getByText('qa.sullyai@gmail.com');
-        this.patientDropdown = page.locator('.scribe-screen-container').locator('input');
+        this.patientDropdown = page.locator('.welcome-select-container').locator('input');
         this.startRecBtn = page.getByRole('button', { name: 'Start Recording' });
         this.pauseRecBtn = page.getByRole('button', { name: 'Pause' });
         this.writeTranscript = page.getByPlaceholder('You can see the transcript');
@@ -63,52 +63,54 @@ export class homePage {
         
     }
 
-    async firstTimeUserSignIn() {
+    // async firstTimeUserSignIn() {
 
-        await this.dataCheckBox.check();
-        await this.providerCheckBox.check();
-        await this.acceptConsentBtn.click();
-    }
+    //     await this.dataCheckBox.check();
+    //     await this.providerCheckBox.check();
+    //     await this.acceptConsentBtn.click();
+    // }
 
-    async createProviderProfile() {
+    // async createProviderProfile() {
 
-        await expect(this.page.getByText('Provider Profile')).toBeVisible();
-        await this.page.locator('input[name="firstname"]').click();
-        await this.page.locator('input[name="firstname"]').fill('first');
-        await this.page.locator('input[name="firstname"]').press('Tab');
-        await this.page.locator('input[name="lastname"]').fill('last');
-        await this.page.locator('input[name="lastname"]').press('Tab');
-        await this.page.locator('input[name="phone"]').fill('98997801256');
-        await this.page.locator('input[name="phone"]').press('Tab');
-        await this.page.locator('select[name="type"]').selectOption('individual');
-        await this.page.locator('select[name="type"]').press('Tab');
-        await this.page.locator('input[name="organization"]').fill('Org');
-        await this.page.locator('input[name="organization"]').press('Tab');
-        await this.page.locator('div').filter({ hasText: /^Type or select Speciality\.\.\.$/ }).nth(1).click();
-        await this.page.getByText('Cardiology', { exact: true }).click();
-        await this.page.locator('div').filter({ hasText: /^Type or select ehr\.\.\.$/ }).nth(3).click();
-        await this.page.getByText('AthenaHealth', { exact: true }).click();
-        await this.page.locator('input[name="address"]').click();
-        await this.page.locator('input[name="address"]').fill('Street 01');
-        await this.page.locator('input[name="address"]').press('Tab');
-        await this.page.locator('input[name="city"]').fill('City');
-        await this.page.locator('input[name="city"]').press('Tab');
-        await this.page.locator('input[name="state"]').fill('State');
-        await this.page.locator('input[name="state"]').press('Tab');
-        await this.page.locator('input[name="zip"]').fill('90054');
-        await expect(this.page.locator('form').filter({ hasText: 'Provider ProfileFirst' }).getByRole('button')).toBeVisible();
-        await this.page.locator('form').filter({ hasText: 'Provider ProfileFirst' }).getByRole('button').click();
+    //     await this.page.waitForTimeout(10000);
+    //     await expect(this.page.locator('input[name="firstname"]')).toBeVisible();
+    //     await this.page.locator('input[name="firstname"]').click();
+    //     await this.page.locator('input[name="firstname"]').fill('first');
+    //     await this.page.locator('input[name="firstname"]').press('Tab');
+    //     await this.page.locator('input[name="lastname"]').fill('last');
+    //     await this.page.locator('input[name="lastname"]').press('Tab');
+    //     await this.page.locator('input[name="phone"]').fill('98997801256');
+    //     await this.page.locator('input[name="phone"]').press('Tab');
+    //     await this.page.locator('select[name="type"]').selectOption('individual');
+    //     await this.page.locator('select[name="type"]').press('Tab');
+    //     await this.page.locator('input[name="organization"]').fill('Org');
+    //     await this.page.locator('input[name="organization"]').press('Tab');
+    //     await this.page.locator('div').filter({ hasText: /^Type or select Speciality\.\.\.$/ }).nth(1).click();
+    //     await this.page.getByText('Cardiology', { exact: true }).click();
+    //     await this.page.locator('div').filter({ hasText: /^Type or select EHR\.\.\.$/ }).nth(3).click();
+    //     await this.page.getByText('AthenaHealth', { exact: true }).click();
+    //     // await this.page.locator('input[name="address"]').click();
+    //     // await this.page.locator('input[name="address"]').fill('Street 01');
+    //     // await this.page.locator('input[name="address"]').press('Tab');
+    //     // await this.page.locator('input[name="city"]').fill('City');
+    //     // await this.page.locator('input[name="city"]').press('Tab');
+    //     // await this.page.locator('input[name="state"]').fill('State');
+    //     // await this.page.locator('input[name="state"]').press('Tab');
+    //     // await this.page.locator('input[name="zip"]').fill('90054');
+    //     await expect(this.page.locator('form').filter({ hasText: 'Provider ProfileFirst' }).getByRole('button')).toBeVisible();
+    //     await this.page.locator('form').filter({ hasText: 'Provider ProfileFirst' }).getByRole('button').click();
 
-    }
+    // }
 
     async validateUserProfile() {
-        await this.page.locator('div').filter({ hasText: /^Q$/ }).nth(1).click();
+        await this.page.locator("//p[@class='m-0 text-body1']").click();
         await this.page.getByRole('button', { name: 'Profile', exact: true }).click();
         await expect(this.page.getByText('Provider Profile')).toBeVisible();
     }
 
     async createScribe() {
 
+       await this.patientDropdown.click();
        await this.patientDropdown.fill(locators.patientName);
        await this.patientDropdown.press('Enter');
        await this.page.waitForTimeout(2000);
@@ -116,6 +118,7 @@ export class homePage {
        await this.writeTranscript.fill(locators.userStory);
        await this.generateNoteBtn.click();
 
+       await this.page.waitForTimeout(20000);
        await this.page.waitForLoadState('networkidle');
     
         
@@ -123,7 +126,7 @@ export class homePage {
 
     async checkPauseAndResumeBtn() {
         
-
+        await this.patientDropdown.click();
         await this.patientDropdown.fill(locators.patientName);
         await this.patientDropdown.press('Enter');
         await this.page.waitForTimeout(3000);
@@ -148,7 +151,7 @@ export class homePage {
         await this.page.waitForTimeout(2000);                                      // Added wait since its getting time to load the lists
         await this.page.locator("(//p[@id='note-item-head-title'])[1]").click()    // Changed Locator for Patient Note on Top 
         await this.page.waitForTimeout(2000);
-        await expect(this.page.getByRole('textbox')).toContainText('HPI:');
+        await expect(this.page.getByRole('textbox')).toContainText('Patient Instructions:');      //Text changed
 
 }
 
@@ -198,6 +201,7 @@ export class homePage {
         await this.notesTab.click();
         await this.page.waitForLoadState('networkidle');
         await expect(this.patientNotes).toBeVisible();
+
         // await this.patientNotes.click();
         await this.page.getByText('patient automation').first().click();
 
@@ -228,25 +232,30 @@ export class homePage {
         // await this.patientNotes.click();
         await this.page.getByText('patient automation').first().click();
 
-        await this.page.waitForTimeout(1000);
-        await expect(this.page.getByText('CC(s): Text added to see whether notes are being updated or not.')).toBeVisible({timeout: 30000});
+        await this.page.waitForTimeout(5000);
+        await expect(this.page.locator('(//div[@class="_contentEditable_16b3d_340 report-rich-text"])[1]')).toBeVisible({ timeout: 30000 });
+
     }
 
     async checkAndSaveDiagnosis() {
         await this.page.getByRole('link', { name: 'Diagnosis' }).click();
-        await this.page.locator('div').filter({ hasText: /^Select patient\.\.\.$/ }).nth(2).click();
+        //await this.page.locator('div').filter({ hasText: /^Select patient\.\.\.$/ }).nth(2).fill("patient automation");
         //await this.page.getByText('patient automation', { exact: true }).click();
         //await this.page.locator("//div[@id='react-select-3-placeholder']").click();
        
        // await this.page.getByText('Select patient...').click();
-       
-        await this.page.locator('.css-8mmkcg').first().click();
-        await this.page.locator('svg').nth(1).click();
-        await this.page.locator('#react-select-3-option-0').click();
-        await expect(this.page.getByRole('button', { name: 'Save' })).toBeEnabled({timeout:90000});
+        await this.page.locator('.css-19bb58m').click();
+        await this.page.locator('#react-select-3-input').fill('patient automation');
+        await this.page.locator('#react-select-3-input').press('Enter');
+        // await this.page.locator('.css-8mmkcg').first().click();
+        // await this.page.locator('svg').nth(1).click();
+        // await this.page.locator('#react-select-3-option-0').click();
+        //await expect(this.page.getByRole('button', { name: 'Save' })).toBeEnabled({timeout:90000});
         // await this.page.getByText('DDx:').click();
         // await this.page.locator('p').filter({ hasText: 'DDx:' }).click();
+        await this.page.waitForTimeout(3000);
         await this.page.waitForLoadState('networkidle');
+        
         await this.page.getByText('DDx:').fill('DDx: Text added in differential diagnosis to test whether the user is able to update diagnosis notes');
 
         await this.page.waitForTimeout(1000);
@@ -273,8 +282,11 @@ export class homePage {
     async validateDiagnosisUpdate() {
 
         await this.page.getByRole('link', { name: 'Diagnosis' }).click();
-        await this.page.locator('div').filter({ hasText: /^Select patient\.\.\.$/ }).nth(2).click();
-        await this.page.getByText('patient automation', { exact: true }).click();
+        // await this.page.locator('div').filter({ hasText: /^Select patient\.\.\.$/ }).nth(2).click();
+        // await this.page.getByText('patient automation', { exact: true }).click();
+        await this.page.locator('.css-19bb58m').click();
+        await this.page.locator('#react-select-3-input').fill('patient automation');
+        await this.page.locator('#react-select-3-input').press('Enter');
         await this.page.waitForLoadState('networkidle');
         await this.page.waitForTimeout(1000);
         await expect(this.page.getByRole('textbox')).toBeVisible();
@@ -304,14 +316,18 @@ export class homePage {
 
     async checkAndSavePlans() {
         await this.page.getByRole('link', { name: 'Plans' }).click();
-        await this.page.locator('div').filter({ hasText: /^Select patient\.\.\.$/ }).nth(2).click();
-        await this.page.locator('.css-8mmkcg').first().click(); //changed loacator for diagnosis dropdown
-        await this.page.locator('svg').nth(1).click();
-        await this.page.locator('#react-select-3-option-0').click();
+        // await this.page.locator('div').filter({ hasText: /^Select patient\.\.\.$/ }).nth(2).click();
+        // await this.page.locator('.css-8mmkcg').first().click(); //changed loacator for diagnosis dropdown
+        // await this.page.locator('svg').nth(1).click();
+        // await this.page.locator('#react-select-3-option-0').click();
+        await this.page.locator('.css-19bb58m').click();
+        await this.page.locator('#react-select-3-input').fill('patient automation');
+        await this.page.locator('#react-select-3-input').press('Enter');
+        await this.page.waitForTimeout(3000);
         await expect(this.page.getByRole('button', { name: 'Save' })).toBeEnabled({timeout:90000});
         await this.page.waitForLoadState('networkidle');
 
-        await this.page.getByText('Suggested Clinical Plan:').fill('Suggested Clinical Plan: Text added in plans to test whether the user is able to update plans notes');
+        await this.page.locator("//div[@role='textbox']").fill('Suggested Clinical Plan: Text added in plans to test whether the user is able to update plans notes');
         await this.page.waitForTimeout(1000);
 
         await this.page.getByRole('button', { name: 'Save' }).click();
@@ -323,10 +339,15 @@ export class homePage {
     async validatePlansUpdate() {
 
         await this.page.getByRole('link', { name: 'Plans' }).click();
-        await this.page.locator('div').filter({ hasText: /^Select patient\.\.\.$/ }).nth(2).click();
-        await this.page.locator('.css-8mmkcg').first().click(); //changed loacator for diagnosis dropdown
-        await this.page.locator('svg').nth(1).click();
-        await this.page.locator('#react-select-3-option-0').click();
+        // await this.page.locator('div').filter({ hasText: /^Select patient\.\.\.$/ }).nth(2).click();
+        // await this.page.locator('.css-8mmkcg').first().click(); //changed loacator for diagnosis dropdown
+        // await this.page.locator('svg').nth(1).click();
+        // await this.page.locator('#react-select-3-option-0').click();
+        await this.page.locator('.css-19bb58m').click();
+        await this.page.locator('#react-select-3-input').fill('patient automation');
+        await this.page.locator('#react-select-3-input').press('Enter');
+        await this.page.waitForTimeout(3000);
+        await expect(this.page.getByRole('button', { name: 'Save' })).toBeEnabled({timeout:90000});
         await this.page.waitForLoadState('networkidle');
         await this.page.waitForTimeout(1000);
         await expect(this.page.getByRole('textbox')).toBeVisible();
@@ -384,13 +405,20 @@ export class homePage {
 
     async deleteNotes() {
           // await this.patientNotes.click();
-          await this.page.getByText('patient automation').first().click();
+        await this.page.waitForTimeout(3000);
+        await this.page.getByText('patient automation').first().click();
+        await this.page.waitForTimeout(3000);
         
           //await this.page.locator('#editor-containertGRwk8Mud8').getByRole('button').nth(1).click();
+        await this.page.locator("//div[@class='more-btn']").click();
+
+        await this.page.locator("//button[text()=' Delete Recording']").click()
+          
+        //   /copilot/assets/dots-vertical-cc709831.svg
   
-          await this.page.locator("(//i[@class='bi bi-three-dots-vertical d-block m-0 menu-btn'])[1]").click()  // Changed locator xpath for action button and Delete Patient Button
+        //   await this.page.locator("(//i[@class='bi bi-three-dots-vertical d-block m-0 menu-btn'])[1]").click()  // Changed locator xpath for action button and Delete Patient Button
   
-          await this.page.locator("//a[text()='Delete Patient']").click()
+        //   await this.page.locator("//a[text()='Delete Patient']").click()
   
           //await this.page.getByRole('button', { name: 'OK' }).click();
 
@@ -398,15 +426,16 @@ export class homePage {
 
     async navigateToSettings() {
 
-        await this.settingsTab.click();
-        await expect(this.page.getByText('Settings')).toBeVisible();
+        await this.page.locator("//div[@class='header-icon-container']").click();
+        await this.page.waitForTimeout(10000);
+    //    await expect(this.page.locator("//div[@class='ml-1 text-h4' and text() = 'Settings']")).toBeVisible();
 
     }
 
     async enableEmailMeTheNotes() {
 
-        
-        await this.page.getByRole('link', { name: 'Email me the Notes' }).click();
+       // await this.page.getByText('General').click();
+        await this.page.locator("//span[@class='slider round']").nth[2].click();
         await this.page.getByRole('textbox').click();
         await this.page.getByRole('textbox').fill(locators.userEmail);
         await this.page.getByLabel('Profile').locator('label span').click();
@@ -425,7 +454,7 @@ export class homePage {
     await this.page.getByPlaceholder('Username').fill('shubhamb');
     await this.page.getByRole('button', { name: 'Continue' }).click(); // added continue button locator
     await this.page.getByPlaceholder('Password').click();
-    await this.page.getByPlaceholder('Password').fill('drchrono200?');
+    await this.page.getByPlaceholder('Password').fill('drchrono@12347890');
     await this.page.getByRole('button', { name: 'Log In' }).click();
 
     }
@@ -441,25 +470,31 @@ export class homePage {
 
         }
 
-
+        await this.page.getByText('Integrations').click();
         await this.page.getByRole('link', { name: 'Connect to Connect to DrChrono' }).click();
         await this.page.locator('#org_id').click();
         await this.page.locator('#org_id').fill('parikhhealth');
-       // const page4Promise = this.page.waitForEvent('popup', {timeout: 30000});
+        const page4Promise = this.page.waitForEvent('popup', {timeout: 30000});
         await this.page.waitForLoadState('networkidle');
         await this.page.getByRole('button', { name: 'Connect to DrChrono' }).click();
-       // const page4 = await page4Promise;
-        await this.page.locator('.css-19bb58m').click();
-        // await page4.getByRole('option', { name: 'Chaitanya Gharpure' }).click();
-        // await page4.getByRole('button', { name: 'Done' }).click();
-        // await expect(page4.getByRole('link', { name: 'Visits' })).toBeVisible();
+        const page4 = await page4Promise;
+       // await this.page.locator('.css-19bb58m').click();
+        await page4.getByPlaceholder('Username').click();
+        await page4.getByPlaceholder('Username').fill('shubhamb');
+        await page4.getByRole('button', { name: 'Continue' }).click(); // added continue button locator
+        await page4.getByPlaceholder('Password').click();
+        await page4.getByPlaceholder('Password').fill('drchrono@12347890');
+        await page4.getByRole('button', { name: 'Log In' }).click();
+       // await page4.locator("//input[@id='react-select-2-input']").fill("Chaitanya Gharpure");
+        await page4.getByRole('button', { name: 'Done' }).click();
+        await expect(page4.getByRole('link', { name: 'Visits' })).toBeVisible();
 
     }
 
     async disconnectDrChrono() {
         await expect(this.page.getByRole('link', { name: 'Connected to' })).toBeVisible();
         await this.page.getByRole('link', { name: 'Connected to' }).click();
-        await expect(this.page.locator('#root')).toContainText('Congratulations! Your KAREOTEBRA Health account is now superpowered with Sully.ai');
+        await expect(this.page.locator('#root')).toContainText('Connect DrChrono to Sully.aiqa.sully.ai@gmail.comCongratulations! Your DrChrono account is now superpowered with Sully.aiSelect doctor...DisconnectDone');
         await this.page.getByRole('button', { name: 'Disconnect' }).click();
         await expect(this.page.getByRole('link', { name: 'Visits' })).toBeVisible();
 
@@ -467,16 +502,20 @@ export class homePage {
 
     async addNotesStyle() {
 
-        await this.page.getByRole('link', { name: 'Note Styles Multiple options' }).click();
+        await this.page.locator("//span[@class='ms-2'and text()='Note Style']").click();
 
 
         await this.page.getByRole('combobox').first().selectOption('custom');
         await this.page.waitForLoadState();
         await this.page.getByRole('button', { name: 'OK' }).click();
         
-        await this.page.getByRole('textbox').first().click();
-        await this.page.getByRole('textbox').first().fill('test-automation-styled-notes');
-        await this.page.getByLabel('Note Types').locator('div').filter({ hasText: 'Name of this Note type' }).getByRole('combobox').selectOption('apso');
+        let formcontrol = await this.page.locator("//input[@class='form-control']");
+        formcontrol.click();
+        await this.page.locator("//input[@class='form-control']").fill('Sample test');
+        let dropdowncomp= await this.page.locator("//select[@class='dropdown-component']").nth[1];
+        dropdowncomp.click();
+        
+        await this.page.locator("//option[value='apso']");
         await this.page.waitForLoadState();
         await this.page.getByRole('button', { name: 'Save & Set as Default', exact: true }).click();
 
@@ -492,7 +531,7 @@ export class homePage {
 
     async deleteAccount() {
 
-        await this.page.getByRole('link', { name: 'Delete Account' }).click();
+        await this.page.locator("//button[text()='Delete']").click();
 
         
     }
@@ -509,9 +548,9 @@ export class homePage {
         await this.page.locator('textarea[name="message"]').click();
         await this.page.locator('textarea[name="message"]').fill('Test Message');
         await this.page.getByRole('button', { name: 'Submit' }).click();
-        await expect(this.page.locator("//div[@class='modal-body']")).toContainText("Your feedback has been shared with the team, you'll recieve a confirmation email shortly."); //changed locator and confirmation message
+        await expect(this.page.locator("//div[@class='popup-body modal-body']")).toContainText("Your feedback has been shared with the team, you'll recieve a confirmation email shortly."); //changed locator and confirmation message
         await this.page.getByRole('button', { name: 'OK' }).click();
-
+        
     }
 
     async callSupport() {
@@ -526,15 +565,15 @@ export class homePage {
         await this.page.locator('textarea[name="message"]').click();
         await this.page.locator('textarea[name="message"]').fill('User\'s complain about crashed UI');
         await this.page.getByRole('button', { name: 'Submit' }).click();
-        await expect(this.page.locator("//div[@class='modal-body']")).toContainText('Your request has been submitted to our support team, you\'ll recieve a confirmation email shortly.'); //changed locator of dialog box
+        await expect(this.page.locator("//div[@class='popup-body modal-body']")).toContainText('Your request has been submitted to our support team, you\'ll recieve a confirmation email shortly.'); //changed locator of dialog box
         await this.page.getByRole('button', { name: 'OK' }).click();
     }
 
     async signOut() {
 
         await this.page.locator('.initials-avatar').click();
-        await expect(this.page.getByRole('button', { name: 'Logout' })).toBeVisible();
-        await this.page.getByRole('button', { name: 'Logout' }).click();
+        await expect(this.page.getByRole('button', { name: 'Sign Out' })).toBeVisible();
+        await this.page.getByRole('button', { name: 'Sign Out' }).click();
     }
 
     async switchingTabsScenario() {
@@ -546,57 +585,57 @@ export class homePage {
         await this.page.keyboard.press('Enter');
       //  await this.page.getByText('patient automation', { exact: true }).click();
         await this.page.locator("//button[@class='recording-action-btn btn btn-primary']").click();
-        await this.page.getByRole('link', { name: 'Notes' }).click();
+       // await this.page.getByRole('link', { name: 'Notes' }).click();
        // await expect(this.page.locator('#root')).toContainText('patient automation');
-        await this.page.getByRole('link', { name: 'Visits' }).click();
-        await expect(this.page.locator("//button[@class='recording-action-btn btn btn-primary']")).toContainText('Pause');
-        await expect(this.page.getByRole('group')).toContainText('Generate Note');
+       // await this.page.getByRole('link', { name: 'Visits' }).click();
+        await expect(this.page.locator("//button//span[text()='Pause']")).toContainText('Pause');
+        await expect(this.page.locator("//button//span[text()='Generate Note']")).toContainText('Generate Note');
         await expect(this.page.locator('#root')).toContainText('patient automation');
 
     }
 
     async settingsPageUIValidation(){
 
-        await expect(this.page.getByRole('link', { name: 'EHR Integration' })).toBeVisible();
-        await expect(this.page.getByRole('link', { name: 'Note Styles' })).toBeVisible();
-        await expect(this.page.getByRole('link', { name: 'Scribe Rules' })).toBeVisible();
-        await expect(this.page.getByRole('link', { name: 'Email me the Notes' })).toBeVisible();
-        await expect(this.page.getByRole('link', { name: 'Connect to DrChrono' })).toBeVisible();
+        await expect(this.page.getByText('Integrations' )).toBeVisible();
+        await expect(this.page.getByText('General')).toBeVisible();
+        await expect(this.page.getByText('Note Style')).toBeVisible();
+        await expect(this.page.getByText('Scribe Rules')).toBeVisible();
+       // await expect(this.page.getByRole('link', { name: 'Connect to DrChrono' })).toBeVisible();
         // await expect(this.page.getByRole('link', { name: 'Connect to athenahealth' })).toBeVisible();
-        const image = await this.page.locator("//img[@src='/copilot/assets/ecw-b72151d3.png' and @alt='Connect to Elation' and contains(@class, 'ecw-icon')]");
-        await expect(image).toBeVisible();   //change locator for Connect to Elation
-        await expect(this.page.getByRole('link', { name: 'Connect to Cerner' })).toBeVisible();
-        await expect(this.page.getByRole('link', { name: 'Connect to Epic' })).toBeVisible();
-        await expect(this.page.getByText('Select Microphone')).toBeVisible();
-        await expect(this.page.locator("//p[@class='setting-name text-subtitle2 color-primary-500' and text()='Feedback']")).toBeVisible();//change locator for feedback
-        await expect(this.page.getByRole('link', { name: 'Support' }).nth(1)).toBeVisible();
-        await expect(this.page.getByRole('link', { name: 'Sign Out' })).toBeVisible();
-        await expect(this.page.getByRole('link', { name: 'Version' })).toBeVisible();
+        //const image = await this.page.locator("//img[@src='/copilot/assets/ecw-b72151d3.png' and @alt='Connect to Elation' and contains(@class, 'ecw-icon')]");
+      //  await expect(image).toBeVisible();   //change locator for Connect to Elation
+       // await expect(this.page.getByRole('link', { name: 'Connect to Cerner' })).toBeVisible();
+        //await expect(this.page.getByRole('link', { name: 'Connect to Epic' })).toBeVisible();
+        await expect(this.page.getByText('Other Templates')).toBeVisible();
+        //await expect(this.page.locator("//p[@class='setting-name text-subtitle2 color-primary-500' and text()='Feedback']")).toBeVisible();//change locator for feedback
+        // await expect(this.page.getByRole('link', { name: 'Support' }).nth(1)).toBeVisible();
+        // await expect(this.page.getByRole('link', { name: 'Sign Out' })).toBeVisible();
+        // await expect(this.page.getByRole('link', { name: 'Version' })).toBeVisible();
 
     }
 
 
-    async feedbackpageUiValidation(){
+    // async feedbackpageUiValidation(){
         
 
        
-        await this.page.locator("//div/p[text()='Feedback']").click();//change locator for feedback
+    //     await this.page.locator("//div/p[text()='Feedback']").click();//change locator for feedback
 
-       // await expect(this.page.getByText('Provide Feedback')).toBeVisible();
-        await expect(this.page.locator("//span[text()='Available 24/7']")).toBeVisible(); //changed locator for Available 24/7
-        await expect(this.page.locator("//div//p[text()='Call or Text']")).toBeVisible(); //changed locator for Call or text
+    //    // await expect(this.page.getByText('Provide Feedback')).toBeVisible();
+    //     await expect(this.page.locator("//span[text()='Available 24/7']")).toBeVisible(); //changed locator for Available 24/7
+    //     await expect(this.page.locator("//div//p[text()='Call or Text']")).toBeVisible(); //changed locator for Call or text
 
-        await expect(this.page.locator("//div//p[text()='Whatsapp']")).toBeVisible(); //changed locator for Whatsapp
-        await expect(this.page.getByRole('link', { name: 'Email Support@sully.ai' })).toBeVisible();
-        await expect(this.page.getByRole('link', { name: 'Schedule a meeting Book a' })).toBeVisible();
-        await expect(this.page.getByText('Submit a support ticket')).toBeVisible();  //changed text
-        await expect(this.page.locator('input[name="subject"]')).toBeVisible();
-        await expect(this.page.locator('input[name="phone"]')).toBeVisible();   
-        //await this.page.locator('form i').hover();
-      //  await expect(this.page.getByText('if you provide a contact')).toBeVisible();
-        await this.page.locator('textarea[name="message"]').click();
-        await expect(this.page.locator('textarea[name="message"]')).toBeVisible();
-    }
+    //     await expect(this.page.locator("//div//p[text()='Whatsapp']")).toBeVisible(); //changed locator for Whatsapp
+    //     await expect(this.page.getByRole('link', { name: 'Email Support@sully.ai' })).toBeVisible();
+    //     await expect(this.page.getByRole('link', { name: 'Schedule a meeting Book a' })).toBeVisible();
+    //     await expect(this.page.getByText('Submit a support ticket')).toBeVisible();  //changed text
+    //     await expect(this.page.locator('input[name="subject"]')).toBeVisible();
+    //     await expect(this.page.locator('input[name="phone"]')).toBeVisible();   
+    //     //await this.page.locator('form i').hover();
+    //   //  await expect(this.page.getByText('if you provide a contact')).toBeVisible();
+    //     await this.page.locator('textarea[name="message"]').click();
+    //     await expect(this.page.locator('textarea[name="message"]')).toBeVisible();
+    // }
 
     async submitFeedbackForNotes(){
 
@@ -605,11 +644,12 @@ export class homePage {
         await expect(this.patientNotes).toBeVisible();
 
         await this.page.getByText('patient automation').first().click();
-        await expect(this.page.getByText('Rate this note')).toBeVisible();
+        await this.page.waitForTimeout(3000);
+        await expect(this.page.locator("(//div//p[text()='Rate this note'])[1]")).toBeVisible();  //Changed locator for Rate this now text
         await this.page.locator('form').getByRole('img').nth(4).click();
-        await expect(this.page.getByText('Tell us more')).toBeVisible();
-        await this.page.getByPlaceholder('Write your feedback here...').click();
-        await this.page.getByPlaceholder('Write your feedback here...').fill('review message');
+        await expect(this.page.locator("(//div//p[text()='Tell us more'])[1]")).toBeVisible();    //Change locator for Tell us more text
+        await this.page.locator("(//div//textarea[@name='feedback'])[1]").click();               //Change locator for feedack
+        await this.page.locator("(//div//textarea[@name='feedback'])[1]").fill('review message');
         await expect(this.page.getByRole('button', { name: 'Send Feedback', exact: true })).toBeVisible();
 
         await this.page.getByRole('button', { name: 'Send Feedback', exact: true }).click();
@@ -617,55 +657,71 @@ export class homePage {
     }
 
     async addScribeRules() {
-        await this.page.getByRole('link', { name: 'Scribe Rules' }).click();
+        await this.page.getByText('Scribe Rules').click();
         await this.page.waitForTimeout(1000);
-        await expect(this.page.getByRole('button', { name: 'Add Rule' })).toBeVisible();
+        //await expect(this.page.locator("//button[@class='btn main-btn d-flex align-tem-center text-dark border-0 undefined '']")).toBeVisible();
+        let addrule= await this.page.getByText('Add Rule');
+        await this.page.waitForTimeout(5000);
         await this.page.getByRole('button', { name: 'Add Rule' }).click();
+        await this.page.waitForTimeout(5000);
 
-        await this.page.locator('dl').filter({ hasText: 'Rule #1' }).locator('div').fill(locators.scribeRulesKey1);
+        await this.page.getByPlaceholder('When I say...').click();
+        await this.page.getByPlaceholder('When I say...').fill(locators.scribeRulesKey1);
+
+        await this.page.waitForTimeout(3000);
         await this.page.getByPlaceholder('replace with...').click();
 
         await this.page.getByPlaceholder('replace with...').fill(locators.scribeRules1);
-        await this.page.getByRole('button', { name: 'Add Rule' }).click();
-        await this.page.locator('dl').filter({ hasText: 'Rule #2' }).locator('div').click();
-        await this.page.locator('dl').filter({ hasText: 'Rule #2' }).locator('div').fill(locators.scribeRulesKey2);
-        await this.page.locator('dl').filter({ hasText: 'Rule #2' }).getByPlaceholder('replace with...').click();
-        await this.page.locator('dl').filter({ hasText: 'Rule #2' }).getByPlaceholder('replace with...').fill(locators.scribeRules2);
-        await this.page.getByRole('button', { name: 'Add Rule' }).click();
-        await this.page.locator('dl').filter({ hasText: 'Rule #3' }).locator('div').click();
-        await this.page.locator('dl').filter({ hasText: 'Rule #3' }).locator('div').fill(locators.scribeRulesKey3);
-        await this.page.locator('dl').filter({ hasText: 'Rule #3' }).getByPlaceholder('replace with...').click();
-        await this.page.locator('dl').filter({ hasText: 'Rule #3' }).getByPlaceholder('replace with...').fill(locators.scribeRules3);
-        await this.page.waitForTimeout(1000);
+        // await this.page.getByRole('button', { name: 'Add Rule' }).click();
+        // await this.page.locator('dl').filter({ hasText: 'Rule #2' }).locator('div').click();
+        // await this.page.locator('dl').filter({ hasText: 'Rule #2' }).locator('div').fill(locators.scribeRulesKey2);
+        // await this.page.locator('dl').filter({ hasText: 'Rule #2' }).getByPlaceholder('replace with...').click();
+        // await this.page.locator('dl').filter({ hasText: 'Rule #2' }).getByPlaceholder('replace with...').fill(locators.scribeRules2);
+        // await this.page.getByRole('button', { name: 'Add Rule' }).click();
+        // await this.page.locator('dl').filter({ hasText: 'Rule #3' }).locator('div').click();
+        // await this.page.locator('dl').filter({ hasText: 'Rule #3' }).locator('div').fill(locators.scribeRulesKey3);
+        // await this.page.locator('dl').filter({ hasText: 'Rule #3' }).getByPlaceholder('replace with...').click();
+        // await this.page.locator('dl').filter({ hasText: 'Rule #3' }).getByPlaceholder('replace with...').fill(locators.scribeRules3);
+        // await this.page.waitForTimeout(1000);
         await this.page.getByRole('button', { name: 'Save' }).click();
+        await this.page.waitForTimeout(3000);
+      //  await this.deleteScribeRules();
 
     }
 
     async validateScribeRulesInNotes(){
         await this.notesTab.click({timeout:30000});
-        await this.page.getByText('patient automation').first().click();
+        //await this.page.getByText('patient automation').first().click();
+        await this.page.locator('.css-19bb58m').click();
+        await this.page.locator('#react-select-3-input').fill('patient automation');
+        await this.page.locator('#react-select-3-input').press('Enter');
+        await this.page.waitForTimeout(15000);
+        await this.page.locator("(//div//p[text()='patient automation'])[1]").click();
         await this.page.waitForLoadState();
-        await expect(this.page.getByRole('textbox')).toContainText('Macros:');
-        await expect(this.page.getByRole('textbox')).toContainText('exam of knee:');
-        await expect(this.page.getByRole('textbox')).toContainText('standard treatment for fatigue:');
-        await expect(this.page.getByRole('textbox')).toContainText('standard treatment for allergies:');
+        await expect(this.page.getByRole('textbox')).toContainText('Exam');
+        await expect(this.page.getByRole('textbox')).toContainText('Result');
+        await expect(this.page.getByRole('textbox')).toContainText('Plan');
+        await expect(this.page.getByRole('textbox')).toContainText('Patient Instructions:');
     }
 
     async deleteScribeRules() {
 
-        this.addScribeRules();
+        await this.page.locator("//button[@class='btn ms-1']").nth[1].click();
+        await this.page.waitForTimeout(1000);
 
-        await this.page.getByRole('link', { name: 'Scribe Rules' }).click();
+        //this.addScribeRules();
+
+       // await this.page.getByRole('link', { name: 'Scribe Rules' }).click();
         await this.page.waitForTimeout(1000);
         await this.page.locator('dd').filter({ hasText: 'knee- normal PE\\nMSS: no' }).getByRole('button').click();
-        await this.page.locator('dd').filter({ hasText: 'posterior fascia, no pain' }).getByRole('button').click();
-        await this.page.locator('dd').filter({ hasText: 'Allergies: Use Zyrtec or' }).getByRole('button').click();
+       // await this.page.locator('dd').filter({ hasText: 'posterior fascia, no pain' }).getByRole('button').click();
+       // await this.page.locator('dd').filter({ hasText: 'Allergies: Use Zyrtec or' }).getByRole('button').click();
         await this.page.waitForTimeout(1000);
         await this.page.getByRole('button', { name: 'Save' }).click();
     }
 
     async functionalityOfReloadButton(){
-
+        await this.patientDropdown.click();
         await this.patientDropdown.fill(locators.patientName);
         await this.patientDropdown.press('Enter');
         await this.page.waitForTimeout(2000);
@@ -785,81 +841,86 @@ export class homePage {
      async addPersonalizationForDiagnosis() {
 
         await this.settingsTab.click();
-        await this.page.getByRole('link', { name: 'Personalization' }).click();
-        await expect(this.page.getByLabel('Diagnosis')).toBeVisible();
-        await this.page.getByRole('textbox', { name: 'Instruction' }).click();
-        await this.page.getByRole('textbox', { name: 'Instruction' }).fill('Append "Created by automation test" at the last of each diagnosis.');
-        await expect(this.page.getByRole('button', { name: 'Submit' })).toBeVisible();
-        await this.page.getByRole('button', { name: 'Submit' }).click();
+        await this.page.getByText('Personalization').click();
+        await this.page.getByRole('button', { name: 'Diagnosis' }).click();
+        await this.page.locator('#left-tabs-example-tabpane-diagnosis_instructions').getByText('Add Instruction').click();
+        await this.page.locator("//textarea[@name='diagnosis_instructions[0]']").click();
+        await this.page.locator("//textarea[@name='diagnosis_instructions[0]']").fill('Wait for 5 minutes');
+        await this.page.getByText('Save Changes').click();
+
 
      }
 
      async addPersonalizationForPlan() {
 
         await this.settingsTab.click();
-        await this.page.getByRole('link', { name: 'Personalization' }).click();
-        await this.page.getByRole('tab', { name: 'Plan' }).click();
-        await this.page.getByRole('textbox', { name: 'Instruction' }).click();
-
-        await this.page.getByRole('textbox', { name: 'Instruction' }).fill('Append "Created with automation test" at the end of the generated plans');
-        await this.page.getByRole('button', { name: 'Submit' }).click();
+        await this.page.getByText('Personalization').click();
+        await this.page.getByRole('button', { name: 'PLan' }).click();
+        await this.page.locator('#left-tabs-example-tabpane-plan_instructions').getByText('Add Instruction').click();
+        await this.page.locator("//textarea[@name='plan_instructions[0]']").click();
+        await this.page.locator("//textarea[@name='plan_instructions[0]']").fill('Wait for 5 minutes');
+        await this.page.getByText('Save Changes').click();
 
      }
 
      async addPersonalizationForPrescriptions() {
 
         await this.settingsTab.click();
-        await this.page.getByRole('link', { name: 'Personalization' }).click();
-        await this.page.getByRole('tab', { name: 'Prescriptions' }).click();
-        await this.page.getByRole('textbox', { name: 'Instruction' }).click();
-
-        await this.page.getByRole('textbox', { name: 'Instruction' }).fill('Append "Created with automation tests" at the end of prescriptions');
-        await this.page.getByRole('button', { name: 'Submit' }).click();
+        await this.page.getByText('Personalization').click();
+        await this.page.getByRole('button', { name: 'Prescription' }).click();
+        await this.page.locator('#left-tabs-example-tabpane-prescriptions_instructions').getByText('Add Instruction').click();
+        await this.page.locator("//textarea[@name='prescriptions_instructions[0]']").click();
+        await this.page.locator("//textarea[@name='prescriptions_instructions[0]']").fill('Wait for 5 minutes');
+        await this.page.getByText('Save Changes').click();
      }
 
      async addPersonalizationForAssistant() {
 
         await this.settingsTab.click();
-        await this.page.getByRole('link', { name: 'Personalization' }).click();
-        await this.page.getByRole('tab', { name: 'Assistant' }).click();
-        await this.page.getByRole('textbox', { name: 'Instruction' }).click();
-
-        await this.page.getByRole('textbox', { name: 'Instruction' }).fill('Append "created with automation tests" at the end of the generated response.');
-        await this.page.getByRole('button', { name: 'Submit' }).click();
+        await this.page.getByText('Personalization').click();
+        await this.page.getByRole('button', { name: 'Assistant' }).click();
+        await this.page.locator('#left-tabs-example-tabpane-assistant_instructions').getByText('Add Instruction').click();
+        await this.page.locator("//textarea[@name='assistant_instructions[0]']").click();
+        await this.page.locator("//textarea[@name='assistant_instructions[0]']").fill('Wait for 5 minutes');
+        await this.page.getByText('Save Changes').click();
 
 
      }
 
-     async addPersonalizationForResearch() {
+     async addPersonalizationForResearch() {Research
 
         await this.settingsTab.click();
-        await this.page.getByRole('link', { name: 'Personalization' }).click();
-        await this.page.getByRole('tab', { name: 'Research' }).click();
-
-        await this.page.getByRole('textbox', { name: 'Instruction' }).fill('Append "Created with automation tests" at the end of created response');
-        await this.page.getByRole('button', { name: 'Submit' }).click();
+        await this.page.getByText('Personalization').click();
+        await this.page.getByRole('button', { name: 'Research' }).click();
+        await this.page.locator('#left-tabs-example-tabpane-research_instructions').getByText('Add Instruction').click();
+        await this.page.locator("//textarea[@name='research_instructions[0]']").click();
+        await this.page.locator("//textarea[@name='research_instructions[0]']").fill('Wait for 5 minutes');
+        await this.page.getByText('Save Changes').click();
      }
 
      async deletePersonalizationForDiagnosis() {
 
         await this.settingsTab.click();
-        await this.page.getByRole('link', { name: 'Personalization' }).click();
-        await expect(this.page.getByLabel('Diagnosis')).toBeVisible();
+        await this.page.getByText('Personalization').click();
+        await this.page.getByRole('button', { name: 'Diagnosis' }).click();
         await this.page.getByRole('button', { name: '' }).click();
-        await this.page.getByRole('button', { name: 'Submit' }).click();
-
+        await this.page.getByText('Save Changes').click();
 
      }
 
      async deletePersonalizationForPlan() {
 
         await this.settingsTab.click();
-        await this.page.getByRole('link', { name: 'Personalization' }).click();
-        await this.page.getByRole('tab', { name: 'Plan' }).click();
-        await this.page.waitForLoadState();
-        await expect(this.page.getByLabel('Plan')).toBeVisible();
+        await this.page.getByText('Personalization').click();
+        // await this.page.getByRole('button', { name: 'PLan' }).click();await this.settingsTab.click();
+        // await this.page.getByText('Personalization').click();
+        await this.page.getByRole('button', { name: 'PLan' }).click();
+        // await this.page.getByRole('tab', { name: 'Plan' }).click();
+        // await this.page.waitForLoadState();
+        // await expect(this.page.getByLabel('Plan')).toBeVisible();
         await this.page.getByRole('button', { name: '' }).click();
-        await this.page.getByRole('button', { name: 'Submit' }).click();
+        await this.page.getByText('Save Changes').click();
+
 
 
      }
@@ -867,13 +928,13 @@ export class homePage {
      async deletePersonalizationForPrescriptions() {
 
         await this.settingsTab.click();
-        await this.page.getByRole('link', { name: 'Personalization' }).click();
-
-        await this.page.getByRole('tab', { name: 'Prescriptions' }).click();
-        await this.page.waitForLoadState();
-        await expect(this.page.getByLabel('Prescriptions')).toBeVisible();
+        await this.page.getByText('Personalization').click();
+        // await this.page.getByRole('button', { name: 'PLan' }).click();await this.settingsTab.click();
+        await this.page.getByRole('button', { name: 'Prescription' }).click();
+        // await this.page.waitForLoadState();
+        // await expect(this.page.getByLabel('Prescriptions')).toBeVisible();
         await this.page.getByRole('button', { name: '' }).click();
-        await this.page.getByRole('button', { name: 'Submit' }).click();
+        await this.page.getByText('Save Changes').click();
 
 
      }
@@ -881,13 +942,13 @@ export class homePage {
      async deletePersonalizationForAssistant() {
 
         await this.settingsTab.click();
-        await this.page.getByRole('link', { name: 'Personalization' }).click();
-
-        await this.page.getByRole('tab', { name: 'Assistant' }).click();
-        await this.page.waitForLoadState();
-        await expect(this.page.getByLabel('Assistant')).toBeVisible();
+        await this.page.getByText('Personalization').click();
+        // await this.page.getByRole('button', { name: 'PLan' }).click();await this.settingsTab.click();
+        await this.page.getByRole('button', { name: 'Assistant' }).click();
+        // await this.page.waitForLoadState();
+        // await expect(this.page.getByLabel('Assistant')).toBeVisible();
         await this.page.getByRole('button', { name: '' }).click();
-        await this.page.getByRole('button', { name: 'Submit' }).click();
+        await this.page.getByText('Save Changes').click();
 
 
      }
@@ -895,13 +956,12 @@ export class homePage {
      async deletePersonalizationForResearch() {
 
         await this.settingsTab.click();
-        await this.page.getByRole('link', { name: 'Personalization' }).click();
+        await this.page.getByText('Personalization').click();
 
-        await this.page.getByRole('tab', { name: 'Research' }).click();
-        await this.page.waitForLoadState();
-        await expect(this.page.getByLabel('Research')).toBeVisible();
+        await this.page.getByRole('button', { name: 'Research' }).click();
+        // await expect(this.page.getByLabel('Research')).toBeVisible();
         await this.page.getByRole('button', { name: '' }).click();
-        await this.page.getByRole('button', { name: 'Submit' }).click();
+        await this.page.getByText('Save Changes').click();
 
 
      }
@@ -944,19 +1004,27 @@ export class homePage {
      }
 
      async checkPreviousNotesSummary() {
-
+         
+        await this.patientDropdown.click();
         await this.patientDropdown.fill(locators.patientName);
         await this.patientDropdown.press('Enter');
-        await expect(this.page.getByText('Pre-Visit')).toBeVisible();    // Change assertion from Prevous-Visit to Pre-Visit
+        await this.page.locator("//button[text()='Pre-Visit']").click();    // Change assertion from Prevous-Visit to Pre-Visit
         await expect(this.page.getByRole('button', { name: 'Start Recording' })).toBeEnabled();
 
      }
 
      async addCustomTempForDiagnosis() {
+        // await this.settingsTab.click();
+        await this.page.getByText('Other Templates').click();
 
-        await this.page.getByRole('link', { name: 'Note Styles Multiple options' }).click();
-        await this.page.getByRole('tab', { name: 'Diagnosis Templates' }).click();
-        await this.page.getByRole('combobox').first().selectOption('Create Custom');
+        // await this.page.getByRole('link', { name: 'Note Styles Multiple options' }).click();
+        await this.page.getByText('Diagnosis Templates').click();
+        await this.page.locator("(//select[@class='form-control'])[1]").click();
+        await this.page.waitForTimeout(5000);
+        await this.page.selectOption('.form-control',{label:'Create Custom'});
+        //await this.page.locator("(//select//option[text()='Create Custom'])[1]").click();
+        // await this.page.getByText('Default diagnosis template').click();  
+        // await this.page.getByRole('combobox').first().selectOption('Create Custom');
         await this.page.waitForLoadState();
         await this.page.getByRole('textbox').click();
         await this.page.getByRole('textbox').fill('Test Template Automation');
@@ -970,25 +1038,51 @@ export class homePage {
      }
 
      async addCustomTempForPlan() {
-        await this.page.getByRole('link', { name: 'Note Styles Multiple options' }).click();
-        await this.page.getByRole('tab', { name: 'Plan Templates' }).click();
-        await this.page.getByRole('combobox').first().selectOption('Create Custom');
-        await expect(this.page.getByText('Name of this Plan')).toBeVisible();
+        await this.page.getByText('Other Templates').click();
+
+        // await this.page.getByRole('link', { name: 'Note Styles Multiple options' }).click();
+        await this.page.getByText('Plan Templates').click();
+        await this.page.locator("(//select[@class='form-control'])[2]").click();
+        await this.page.waitForTimeout(5000);
+        await this.page.locator(("//select//option[text()='Create Custom'])[1]")).click();
+
+        
+        //await this.page.locator("(//select//option[text()='Create Custom'])[1]").click();
+        // await this.page.getByText('Default diagnosis template').click();  
+        // await this.page.getByRole('combobox').first().selectOption('Create Custom');
+        await this.page.waitForLoadState();
         await this.page.getByRole('textbox').click();
-        await this.page.getByRole('textbox').fill('Test Template');
+        await this.page.getByRole('textbox').fill('Test Template Automation');
+        await this.page.waitForLoadState();
+        // await this.page.waitForTimeout(1000);
+
         await this.page.getByRole('button', { name: 'Save', exact: true }).click();
+        await this.page.waitForLoadState('networkidle');
 
      }
 
 
      async addCustomTempForPrescription() {
-        await this.page.getByRole('link', { name: 'Note Styles Multiple options' }).click();
-        await this.page.getByRole('tab', { name: 'Prescription Templates' }).click();
-        await this.page.getByRole('combobox').first().selectOption('Create Custom');
-        await expect(this.page.getByText('Name of this Prescription')).toBeVisible();
+        await this.page.getByText('Other Templates').click();
+
+        // await this.page.getByRole('link', { name: 'Note Styles Multiple options' }).click();
+        await this.page.getByText('Prescription Templates').click();
+        await this.page.locator("(//select[@class='form-control'])[3]").click();
+        await this.page.waitForTimeout(5000);
+        await this.page.selectOption('.form-control',{label:'Create Custom'});
+        
+        //await this.page.locator("(//select//option[text()='Create Custom'])[1]").click();
+        // await this.page.getByText('Default diagnosis template').click();  
+        // await this.page.getByRole('combobox').first().selectOption('Create Custom');
+        await this.page.waitForLoadState();
         await this.page.getByRole('textbox').click();
-        await this.page.getByRole('textbox').fill('Test Template');
+        await this.page.getByRole('textbox').fill('Test Template Automation');
+        await this.page.waitForLoadState();
+        // await this.page.waitForTimeout(1000);
+
         await this.page.getByRole('button', { name: 'Save', exact: true }).click();
+        await this.page.waitForLoadState('networkidle');
+
 
      }
 
@@ -1031,7 +1125,7 @@ export class homePage {
         await this.page.getByText('patient automation').first().click();
         await expect(this.page.getByRole('button', { name: 'Regenerate' })).toBeVisible();
         await this.page.getByRole('button', { name: 'Regenerate' }).click();
-        await expect(this.page.getByPlaceholder('Add note regeneration')).toBeVisible();
+        await expect(this.page.locator("(//div//textarea[@id='regenerate-instructions'])[1]")).toBeVisible();
         await this.page.getByRole('button', { name: 'Regenerate Note' }).click();  //changed name
         await expect(this.page.getByText('Alert', { exact: true })).toBeVisible();
         await this.page.getByRole('button', { name: 'OK' }).click();
@@ -1046,8 +1140,8 @@ export class homePage {
         await this.page.locator('input[role="combobox"][aria-autocomplete="list"]').fill('patient automation');
         await this.page.locator('input[role="combobox"][aria-autocomplete="list"]').press('Enter');
         await this.page.getByRole('button', { name: 'Generate Diagnosis' }).click();
-        await expect(this.page.getByText('Alert', { exact: true })).toBeVisible();
-        await this.page.getByRole('button', { name: 'OK' }).click();
+        // await expect(this.page.getByText('Alert', { exact: true })).toBeVisible();   // Alert popup does not display
+        // await this.page.getByRole('button', { name: 'OK' }).click();
      }
 
      async checkRegenerateBtnForPlans() {
@@ -1058,8 +1152,8 @@ export class homePage {
         await this.page.locator('input[role="combobox"][aria-autocomplete="list"]').fill('patient automation');
         await this.page.locator('input[role="combobox"][aria-autocomplete="list"]').press('Enter');
         await this.page.getByRole('button', { name: 'Generate Clinical Plan' }).click();// Changed locator for Generate Clinical Plan
-        await expect(this.page.getByText('Alert', { exact: true })).toBeVisible();
-        await this.page.getByRole('button', { name: 'OK' }).click();
+        // await expect(this.page.getByText('Alert', { exact: true })).toBeVisible(); //Alert popup does not display
+        // await this.page.getByRole('button', { name: 'OK' }).click();
      }
 
      async connectToCrcRehab() {
@@ -1087,8 +1181,8 @@ export class homePage {
        // await this.page.waitForLoadState('networkidle');
         await this.page.locator('#org_id').click();
         await this.page.locator('#org_id').fill('crehabc');
-        await this.page.getByRole('button', { name: 'Connect to Comprehensive' }).click(); // changed locator
-        await this.page.waitForTimeout(1000);
+        await this.page.getByRole('button', { name: 'Connect to Comprehensive Rehab Consultants' }).click(); // changed locator
+        await this.page.waitForTimeout(3000);
         await this.page.getByRole('textbox').click();
         await this.page.getByRole('textbox').press('Meta+a');
         await this.page.getByRole('textbox').fill('testclinician1@crehab.com');

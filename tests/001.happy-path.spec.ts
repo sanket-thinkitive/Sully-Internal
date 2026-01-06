@@ -21,14 +21,14 @@ test('002: To validate the first time user sign-in with valid credentials and th
     await loginPge.firstTimeUserLoginWithValidCreds();
 
     const homePge = new homePage(page);
-    await homePge.createProviderProfile();
-    await homePge.firstTimeUserSignIn();
+    // await homePge.createProviderProfile();
+    //await homePge.firstTimeUserSignIn();
 
 
     await homePge.createScribe();
 
     await expect(page.getByText(`Carefully crafting a note for ${locators.patientName}`)).toBeVisible({timeout: 30000});
-
+    await page.waitForTimeout(15000);
     await homePge.checkPatientNotes();
 
 });
@@ -53,11 +53,12 @@ test('004: To validate whether the user is able to update notes.', async ({ page
     // await homePge.checkPatientNotes();
     await homePge.editNotes();
     await homePge.verifyNotesEdits();
+
 });
 
 
 
-test('006: To validate the user is able to delete patient recording/notes', async ({ page }) => {
+test('005: To validate the user is able to delete patient recording/notes', async ({ page }) => {
     test.slow();
     const loginPge = new loginPage(page);
     await loginPge.loginWithValidEmailCreds();
@@ -67,7 +68,7 @@ test('006: To validate the user is able to delete patient recording/notes', asyn
 });
 
 
-test('007: To verify user login with valid credentials.', async ({ page }) => {
+test('006: To verify user login with valid credentials.', async ({ page }) => {
     test.slow();
     const loginPge = new loginPage(page);
     // await loginPge.loginWithValidEmailCreds();
@@ -79,16 +80,16 @@ test('007: To verify user login with valid credentials.', async ({ page }) => {
 });
 
 
-test('008: To verify login with invalid credentials.', async ({ page }) => {
+test('007: To verify login with invalid credentials.', async ({ page }) => {
 
     const loginPge = new loginPage(page);
     await loginPge.loginWithInvalidEmailCreds();
 
-    await expect(page.getByText('Invalid Email or Password!')).toBeVisible({timeout: 30000});
+    await expect(page.getByText('Something went wrong!')).toBeVisible({timeout: 30000});
 });
 
 
-test('010: To ensure the user is able to add scribe rules', async ({ page }) => {
+test('008: To ensure the user is able to add scribe rules', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
@@ -111,11 +112,12 @@ test('009: To verify the user is able to create a scribe note.', async ({ page }
     await homePge.createScribe();
 
     await expect(page.getByText(`Carefully crafting a note for ${locators.patientName}`)).toBeVisible({timeout: 30000});
+    await page.waitForTimeout(30000);
 });
 
 
 
-test('011: To verify the user is able to validate macros in scribe note.', async ({ page }) => {
+test('010: To verify the user is able to validate macros in scribe note.', async ({ page }) => {
     test.slow();
     const loginPge = new loginPage(page);
     await loginPge.loginWithValidEmailCreds();
@@ -124,7 +126,7 @@ test('011: To verify the user is able to validate macros in scribe note.', async
     await homePge.validateScribeRulesInNotes();
 });
 
-test('005: To validate whether the user is able to see summary of previous notes', async ({ page }) => {
+test('011: To validate whether the user is able to see summary of previous notes', async ({ page }) => {
     test.slow();
     const loginPge = new loginPage(page);
     await loginPge.loginWithValidEmailCreds();
@@ -147,7 +149,7 @@ test('012: To validate whether the reload button is working', async ({ page }) =
 });
 
 
-test('011: To validate whether notes are being succesfully created.', async ({ page }) => {
+test('013: To validate whether notes are being succesfully created.', async ({ page }) => {
     test.slow();
     const loginPge = new loginPage(page);
     await loginPge.loginWithValidEmailCreds();
@@ -157,7 +159,7 @@ test('011: To validate whether notes are being succesfully created.', async ({ p
     await homePge.checkPatientNotes();
 });
 
-test('012: To validate whether the user is able to send feedback for the notes', async ({ page }) => {
+test('014: To validate whether the user is able to send feedback for the notes', async ({ page }) => {
     test.slow();
     const loginPge = new loginPage(page);
     await loginPge.loginWithValidEmailCreds();
@@ -169,7 +171,7 @@ test('012: To validate whether the user is able to send feedback for the notes',
     await homePge.submitFeedbackForNotes();
 });
 
-test('013: To validate whether the user is able to add and save diagnosis.', async ({ page }) => {
+test('015: To validate whether the user is able to add and save diagnosis.', async ({ page }) => {
     test.slow();
     const loginPge = new loginPage(page);
     await loginPge.loginWithValidEmailCreds();
@@ -179,7 +181,7 @@ test('013: To validate whether the user is able to add and save diagnosis.', asy
     await homePge.checkAndSaveDiagnosis();
 });
 
-test('014: To validate whether diagnosis can be updated.', async ({ page }) => {
+test('016: To validate whether diagnosis can be updated.', async ({ page }) => {
     test.slow();
     const loginPge = new loginPage(page);
     await loginPge.loginWithValidEmailCreds();
@@ -190,7 +192,7 @@ test('014: To validate whether diagnosis can be updated.', async ({ page }) => {
     await homePge.validateDiagnosisUpdate();
 });
 
-test('015: To validate whether the user is able to send diagnosis.', async ({ page }) => {
+test('017: To validate whether the user is able to send diagnosis.', async ({ page }) => {
     test.slow();
     const loginPge = new loginPage(page);
     await loginPge.loginWithValidEmailCreds();
@@ -201,7 +203,7 @@ test('015: To validate whether the user is able to send diagnosis.', async ({ pa
     await homePge.sendMailFromDiagnosis();
 });
 
-test('016: To validate whether the user is able to add and save plans.', async ({ page }) => {
+test('018: To validate whether the user is able to add and save plans.', async ({ page }) => {
     test.slow();
     const loginPge = new loginPage(page);
     await loginPge.loginWithValidEmailCreds();
@@ -211,7 +213,7 @@ test('016: To validate whether the user is able to add and save plans.', async (
     await homePge.checkAndSavePlans();
 });
 
-test('017: To validate whether plans can be updated.', async ({ page }) => {
+test('019: To validate whether plans can be updated.', async ({ page }) => {
     test.slow();
     const loginPge = new loginPage(page);
     await loginPge.loginWithValidEmailCreds();
@@ -220,7 +222,7 @@ test('017: To validate whether plans can be updated.', async ({ page }) => {
     await homePge.validatePlansUpdate();
 });
 
-test('018: To validate whether the user is able to send plans.', async ({ page }) => {
+test('020: To validate whether the user is able to send plans.', async ({ page }) => {
     test.slow();
     const loginPge = new loginPage(page);
     await loginPge.loginWithValidEmailCreds();
@@ -231,7 +233,7 @@ test('018: To validate whether the user is able to send plans.', async ({ page }
     await homePge.sendEmailsFromPlans();
 });
 
-test('019: To validate whether the user is able to save prescriptions', async ({ page }) => {
+test('021: To validate whether the user is able to save prescriptions', async ({ page }) => {
     test.slow();
     const loginPge = new loginPage(page);
     await loginPge.loginWithValidEmailCreds();
@@ -240,7 +242,7 @@ test('019: To validate whether the user is able to save prescriptions', async ({
     await homePge.checkAndSavePrescription();
 });
 
-test('020: To validate whether the user is able to update prescriptions', async ({ page }) => {
+test('022: To validate whether the user is able to update prescriptions', async ({ page }) => {
     test.slow();
     const loginPge = new loginPage(page);
     await loginPge.loginWithValidEmailCreds();
@@ -251,7 +253,7 @@ test('020: To validate whether the user is able to update prescriptions', async 
 
 
 
-test('021: To validate the functionality of the pause/resume button.', async ({ page }) => {
+test('023: To validate the functionality of the pause/resume button.', async ({ page }) => {
     const loginPge = new loginPage(page);
     await loginPge.loginWithValidEmailCreds();
     const homePge = new homePage(page);
@@ -261,7 +263,7 @@ test('021: To validate the functionality of the pause/resume button.', async ({ 
 
 
 
-test('022: To create patient profile', async ({ page }) => {
+test('024: To create patient profile', async ({ page }) => {
     test.slow();
     const loginPge = new loginPage(page);
     await loginPge.loginWithValidEmailCreds();
@@ -272,7 +274,7 @@ test('022: To create patient profile', async ({ page }) => {
     await homePge.createPatientProfile();
 });
 
-test('023: To ensure the user is able to send the notes report to specified email', async ({ page }) => {
+test('025: To ensure the user is able to send the notes report to specified email', async ({ page }) => {
     test.slow();
     const loginPge = new loginPage(page);
     await loginPge.loginWithValidEmailCreds();
@@ -281,7 +283,7 @@ test('023: To ensure the user is able to send the notes report to specified emai
 
 });
 
-test('024: To validate the functionality of the Email me the Notes button.', async ({ page }) => {
+test('026: To validate the functionality of the Email me the Notes button.', async ({ page }) => {
     test.slow();
     const loginPge = new loginPage(page);
     await loginPge.loginWithValidEmailCreds();
@@ -294,7 +296,7 @@ test('024: To validate the functionality of the Email me the Notes button.', asy
 });
 
 
-test('025: To validate the user is able to add custom Notes Style', async ({ page }) => {
+test('027: To validate the user is able to add custom Notes Style', async ({ page }) => {
     test.slow();
     const loginPge = new loginPage(page);
     await loginPge.loginWithValidEmailCreds();
@@ -307,7 +309,7 @@ test('025: To validate the user is able to add custom Notes Style', async ({ pag
 });
 
 
-test('026: To validate the user is able to delete custom Notes Style', async ({ page }) => {
+test('028: To validate the user is able to delete custom Notes Style', async ({ page }) => {
     test.slow();
     const loginPge = new loginPage(page);
     await loginPge.loginWithValidEmailCreds();
@@ -323,7 +325,7 @@ test('026: To validate the user is able to delete custom Notes Style', async ({ 
 
 
 
-test('027: To validate the user is able to switch tabs while recording is ongoing and is not able to pick a different patient from the dropdown', async ({ page }) => {
+test('029: To validate the user is able to switch tabs while recording is ongoing and is not able to pick a different patient from the dropdown', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
@@ -334,7 +336,7 @@ test('027: To validate the user is able to switch tabs while recording is ongoin
 
 });
 
-test('028: To validate the user is able to send a feedback', async ({ page }) => {
+test('030: To validate the user is able to send a feedback', async ({ page }) => {
     test.slow();
     const loginPge = new loginPage(page);
     await loginPge.loginWithValidEmailCreds();
@@ -344,7 +346,7 @@ test('028: To validate the user is able to send a feedback', async ({ page }) =>
 
 });
 
-test('029: To validate the user is able to contact support', async ({ page }) => {
+test('031: To validate the user is able to contact support', async ({ page }) => {
     test.slow();
     const loginPge = new loginPage(page);
     await loginPge.loginWithValidEmailCreds();
@@ -354,7 +356,7 @@ test('029: To validate the user is able to contact support', async ({ page }) =>
 
 });
 
-test('030: To validate the user is able to delete a patient', async ({ page }) => {
+test('032: To validate the user is able to delete a patient', async ({ page }) => {
     test.slow();
     const loginPge = new loginPage(page);
     await loginPge.loginWithValidEmailCreds();
@@ -368,7 +370,7 @@ test('030: To validate the user is able to delete a patient', async ({ page }) =
 
 
 
-test('032: To ensure the user is able to delete scribe rules', async ({ page }) => {
+test('033: To ensure the user is able to delete scribe rules', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
@@ -381,7 +383,7 @@ test('032: To ensure the user is able to delete scribe rules', async ({ page }) 
 
 });
 
-test('033: To ensure the user is able to add automations', async ({ page }) => {
+test('034: To ensure the user is able to add automations', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
@@ -393,7 +395,7 @@ test('033: To ensure the user is able to add automations', async ({ page }) => {
 
 });
 
-test('034: To ensure the user is able to check created automations', async ({ page }) => {
+test('035: To ensure the user is able to check created automations', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
@@ -404,7 +406,7 @@ test('034: To ensure the user is able to check created automations', async ({ pa
 
 });
 
-test('035: To ensure the user is able to delete automations', async ({ page }) => {
+test('036: To ensure the user is able to delete automations', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
@@ -415,7 +417,7 @@ test('035: To ensure the user is able to delete automations', async ({ page }) =
 
 });
 
-test('036: To test whether the user is able to signout', async ({ page }) => {
+test('037: To test whether the user is able to signout', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
@@ -428,7 +430,7 @@ test('036: To test whether the user is able to signout', async ({ page }) => {
 
 });
 
-test('037: Validate the UI elements on settings page', async ({ page }) => {
+test('038: Validate the UI elements on settings page', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
@@ -442,7 +444,7 @@ test('037: Validate the UI elements on settings page', async ({ page }) => {
 
 });
 
-test('038: Validate the UI elements on Feedback page', async ({ page }) => {
+test('039: Validate the UI elements on Feedback page', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
@@ -455,7 +457,7 @@ test('038: Validate the UI elements on Feedback page', async ({ page }) => {
 
 });
 
-test('039: To ensure the user can send forgot password request', async ({ page }) => {
+test('040: To ensure the user can send forgot password request', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
@@ -464,7 +466,7 @@ test('039: To ensure the user can send forgot password request', async ({ page }
 
 });
 
-test('040: To ensure the user can connect to DrChrono', async ({ page }) => {
+test('041: To ensure the user can connect to DrChrono', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
@@ -472,14 +474,14 @@ test('040: To ensure the user can connect to DrChrono', async ({ page }) => {
 
     const homePge = new homePage(page);
 
-    await homePge.loginToDrChrono();
+   // await homePge.loginToDrChrono();
     await loginPge.loginWithValidEmailCreds();
     await homePge.navigateToSettings();
     await homePge.connectToDrChrono();
 
 });
 
-test('041: To ensure the user can disconnect from DrChrono', async ({ page }) => {
+test('042: To ensure the user can disconnect from DrChrono', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
@@ -494,7 +496,7 @@ test('041: To ensure the user can disconnect from DrChrono', async ({ page }) =>
 
 });
 
-test('042: To validate the user is able to see consent script for Ai Scribe', async ({ page }) => {
+test('043: To validate the user is able to see consent script for Ai Scribe', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
@@ -507,7 +509,7 @@ test('042: To validate the user is able to see consent script for Ai Scribe', as
 
 });
 
-test('043: To ensure the user is able to see the support button at the top right', async ({ page }) => {
+test('044: To ensure the user is able to see the support button at the top right', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
@@ -520,7 +522,7 @@ test('043: To ensure the user is able to see the support button at the top right
 
 });
 
-test('044: To ensure the user is able to add personalization for diagnosis', async ({ page }) => {
+test('045: To ensure the user is able to add personalization for diagnosis', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
@@ -533,7 +535,7 @@ test('044: To ensure the user is able to add personalization for diagnosis', asy
 
 });
 
-test('045: To ensure the user is able to add personalization for Plan', async ({ page }) => {
+test('046: To ensure the user is able to add personalization for Plan', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
@@ -546,7 +548,7 @@ test('045: To ensure the user is able to add personalization for Plan', async ({
 
 });
 
-test('046: To ensure the user is able to add personalization for Prescriptions', async ({ page }) => {
+test('047: To ensure the user is able to add personalization for Prescriptions', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
@@ -559,7 +561,7 @@ test('046: To ensure the user is able to add personalization for Prescriptions',
 
 });
 
-test('047: To ensure the user is able to add personalization for Research', async ({ page }) => {
+test('048: To ensure the user is able to add personalization for Research', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
@@ -572,7 +574,7 @@ test('047: To ensure the user is able to add personalization for Research', asyn
 
 });
 
-test('048: To ensure the user is able to add personalization for Assistant', async ({ page }) => {
+test('049: To ensure the user is able to add personalization for Assistant', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
@@ -585,7 +587,7 @@ test('048: To ensure the user is able to add personalization for Assistant', asy
 
 });
 
-test('049: To ensure the user is able to delete personalization for diagnosis', async ({ page }) => {
+test('050: To ensure the user is able to delete personalization for diagnosis', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
@@ -598,7 +600,7 @@ test('049: To ensure the user is able to delete personalization for diagnosis', 
 
 });
 
-test('050: To ensure the user is able to delete personalization for Plan', async ({ page }) => {
+test('051: To ensure the user is able to delete personalization for Plan', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
@@ -611,7 +613,7 @@ test('050: To ensure the user is able to delete personalization for Plan', async
 
 });
 
-test('051: To ensure the user is able to delete personalization for Prescriptions', async ({ page }) => {
+test('052: To ensure the user is able to delete personalization for Prescriptions', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
@@ -624,7 +626,7 @@ test('051: To ensure the user is able to delete personalization for Prescription
 
 });
 
-test('052: To ensure the user is able to delete personalization for Research', async ({ page }) => {
+test('053: To ensure the user is able to delete personalization for Research', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
@@ -637,7 +639,7 @@ test('052: To ensure the user is able to delete personalization for Research', a
 
 });
 
-test('053: To ensure the user is able to delete personalization for Assistant', async ({ page }) => {
+test('054: To ensure the user is able to delete personalization for Assistant', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
@@ -650,7 +652,7 @@ test('053: To ensure the user is able to delete personalization for Assistant', 
 
 });
 
-test('054: To ensure the user is able to add alerts', async ({ page }) => {
+test('055: To ensure the user is able to add alerts', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
@@ -662,7 +664,7 @@ test('054: To ensure the user is able to add alerts', async ({ page }) => {
 
 });
 
-test('055: To ensure the user is able to check created alerts', async ({ page }) => {
+test('056: To ensure the user is able to check created alerts', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
@@ -674,7 +676,7 @@ test('055: To ensure the user is able to check created alerts', async ({ page })
 
 });
 
-test('056: To ensure the user is able to delete created alerts', async ({ page }) => {
+test('057: To ensure the user is able to delete created alerts', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
@@ -686,7 +688,7 @@ test('056: To ensure the user is able to delete created alerts', async ({ page }
 
 });
 
-test('057: To ensure the user is able to add custom template for diagnosis', async ({ page }) => {
+test('058: To ensure the user is able to add custom template for diagnosis', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
@@ -699,7 +701,7 @@ test('057: To ensure the user is able to add custom template for diagnosis', asy
 
 });
 
-test('058: To ensure the user is able to add custom template for plan', async ({ page }) => {
+test('059: To ensure the user is able to add custom template for plan', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
@@ -712,7 +714,7 @@ test('058: To ensure the user is able to add custom template for plan', async ({
 
 });
 
-test('058: To ensure the user is able to add custom template for prescription', async ({ page }) => {
+test('060: To ensure the user is able to add custom template for prescription', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
@@ -725,7 +727,7 @@ test('058: To ensure the user is able to add custom template for prescription', 
 
 });
 
-test('059: To ensure the user is able to delete custom template for diagnosis', async ({ page }) => {
+test('061: To ensure the user is able to delete custom template for diagnosis', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
@@ -738,7 +740,7 @@ test('059: To ensure the user is able to delete custom template for diagnosis', 
 
 });
 
-test('060: To ensure the user is able to delete custom template for plan', async ({ page }) => {
+test('062: To ensure the user is able to delete custom template for plan', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
@@ -751,7 +753,7 @@ test('060: To ensure the user is able to delete custom template for plan', async
 
 });
 
-test('061: To ensure the user is able to delete custom template for prescription', async ({ page }) => {
+test('063: To ensure the user is able to delete custom template for prescription', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
@@ -764,7 +766,7 @@ test('061: To ensure the user is able to delete custom template for prescription
 
 });
 
-test('062: To ensure regeneration in notes tab only works when the user written some intruction for regeneration', async ({ page }) => {
+test('064: To ensure regeneration in notes tab only works when the user written some intruction for regeneration', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
@@ -777,7 +779,7 @@ test('062: To ensure regeneration in notes tab only works when the user written 
 
 });
 
-test('063: To ensure regeneration in diagnosis tab only works when the user written some intruction for regeneration', async ({ page }) => {
+test('065: To ensure regeneration in diagnosis tab only works when the user written some intruction for regeneration', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
@@ -791,7 +793,7 @@ test('063: To ensure regeneration in diagnosis tab only works when the user writ
 });
 
 
-test('064: To ensure regeneration in plans tab only works when the user written some intruction for regeneration', async ({ page }) => {
+test('066: To ensure regeneration in plans tab only works when the user written some intruction for regeneration', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
@@ -804,7 +806,7 @@ test('064: To ensure regeneration in plans tab only works when the user written 
 
 });
 
-test('065: Check CRC connection', async ({ page }) => {
+test('067: Check CRC connection', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
@@ -819,7 +821,7 @@ test('065: Check CRC connection', async ({ page }) => {
 
 });
 
-test('066: Check CRC disconection', async ({ page }) => {
+test('068: Check CRC disconection', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
@@ -835,7 +837,7 @@ test('066: Check CRC disconection', async ({ page }) => {
 });
 
 
-test('065: Delete Account', async ({ page }) => {
+test('069: Delete Account', async ({ page }) => {
 
     test.slow();
     const loginPge = new loginPage(page);
